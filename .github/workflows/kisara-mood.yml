@@ -1,0 +1,48 @@
+name: Kisara's mood
+
+on:
+  workflow_dispatch:
+
+  schedule:
+    - cron: "17 0 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kisara-mood
+  cancel-in-progress: false
+
+jobs:
+  update-mood:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+
+      - name: Calculate Kisara's mood
+        env:
+          GH_ACTIVITY_TOKEN: ${{ secrets.GH_ACTIVITY_TOKEN }}
+          GH_USERNAME: ${{ vars.GH_USERNAME }}
+        run: python scripts/update_kisara.py
+
+      - name: Commit mood update
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add README.md assets/kisara/current.jpg
+
+          if git diff --cached --quiet; then
+            echo "Kisara's mood has not changed."
+          else
+            git commit -m "Update Kisara's mood"
+            git push
+          fi
