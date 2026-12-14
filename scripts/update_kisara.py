@@ -25,14 +25,6 @@ README = ROOT / "README.md"
 START_MARKER = "<!-- KISARA-MOOD:START -->"
 END_MARKER = "<!-- KISARA-MOOD:END -->"
 
-START_PATTERN = re.compile(
-    r"\\?<!--\s*KISARA-MOOD\\?:START\s*-->"
-)
-
-END_PATTERN = re.compile(
-    r"\\?<!--\s*KISARA-MOOD\\?:END\s*-->"
-)
-
 
 # ============================================================
 # GitHub GraphQL API
@@ -172,8 +164,15 @@ def update_readme(mood, count):
 
     old = README.read_text(encoding="utf-8")
 
-    starts = list(START_PATTERN.finditer(old))
-    ends = list(END_PATTERN.finditer(old))
+    starts = [
+        m.start()
+        for m in re.finditer(re.escape(START_MARKER), old)
+    ]
+
+    ends = [
+        m.start()
+        for m in re.finditer(re.escape(END_MARKER), old)
+    ]
 
     # Validate markers before changing anything.
 
@@ -197,7 +196,7 @@ def update_readme(mood, count):
     start = starts[0]
     end = ends[0]
 
-    if start.end() > end.start():
+    if start > end:
         fail("Kisara START marker appears after END marker.")
 
     block = f"""\
@@ -213,9 +212,9 @@ def update_readme(mood, count):
 {END_MARKER}"""
 
     new = (
-        old[:start.start()]
+        old[:start]
         + block
-        + old[end.end():]
+        + old[end + len(END_MARKER):]
     )
 
     return new
