@@ -7,7 +7,9 @@
   <img src="assets/kisara/current.jpg" width="420" alt="Kisara's current mood">
 </p>
 <p align="center">
-  <b>kisara is watching your contributions ♡</b>
+  <b>kisara is feeling smug.</b>
+  <br>
+  <sub>25 contributions in the last 7 days ♡</sub>
 </p>
 <!-- KISARA-MOOD:END -->
 
