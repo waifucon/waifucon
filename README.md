@@ -9,7 +9,7 @@
 <p align="center">
   <b>kisara is feeling smug.</b>
   <br>
-  <sub>26 contributions in the last 7 days ♡</sub>
+  <sub>25 contributions in the last 7 days ♡</sub>
 </p>
 <!-- KISARA-MOOD:END -->
 
